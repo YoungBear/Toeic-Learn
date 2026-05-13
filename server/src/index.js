@@ -6,6 +6,7 @@ import vocabularyRoutes from './routes/vocabularies.js'
 import listeningRoutes from './routes/listening.js'
 import readingRoutes from './routes/reading.js'
 import progressRoutes from './routes/progress.js'
+import prisma from './prisma/client.js'
 
 config()
 
@@ -25,6 +26,28 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' })
 })
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`)
+// Seed categories on startup
+const seedCategories = async () => {
+  const categories = [
+    { name: '商务', description: 'Business English' },
+    { name: '日常', description: 'Daily Conversation' },
+    { name: '旅行', description: 'Travel English' },
+    { name: '科技', description: 'Technology' },
+    { name: '金融', description: 'Finance' }
+  ]
+
+  for (const cat of categories) {
+    await prisma.vocabularyCategory.upsert({
+      where: { name: cat.name },
+      update: {},
+      create: cat
+    })
+  }
+  console.log('Categories seeded')
+}
+
+seedCategories().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`)
+  })
 })
