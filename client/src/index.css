@@ -396,3 +396,79 @@ body {
 .grid-4 {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
+
+.listening-card audio {
+  margin-top: 1rem;
+}
+
+.reading-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.reading-preview {
+  color: #666;
+  margin: 1rem 0;
+  flex: 1;
+}
+
+.article-content {
+  margin-bottom: 2rem;
+}
+
+.article-text {
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.question-card {
+  margin-bottom: 1.5rem;
+}
+
+.question-text {
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.option-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.option-label input {
+  width: auto;
+}
+
+.result {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 4px;
+}
+
+.result.correct {
+  background: #d4edda;
+  color: #155724;
+}
+
+.result.wrong {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.score {
+  text-align: center;
+  background: #e8f4f8;
+}
+
+.score h3 {
+  color: #2c3e50;
+  font-size: 1.5rem;
+}

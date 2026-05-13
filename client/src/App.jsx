@@ -6,6 +6,9 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import VocabularyList from './pages/VocabularyList'
 import VocabularyPractice from './pages/VocabularyPractice'
+import ListeningList from './pages/ListeningList'
+import ReadingList from './pages/ReadingList'
+import ReadingArticle from './pages/ReadingArticle'
 import Profile from './pages/Profile'
 import PrivateRoute from './components/PrivateRoute'
 
@@ -27,6 +30,15 @@ function App() {
         } />
         <Route path="vocabulary/practice" element={
           <PrivateRoute><VocabularyPractice /></PrivateRoute>
+        } />
+        <Route path="listening" element={
+          <PrivateRoute><ListeningList /></PrivateRoute>
+        } />
+        <Route path="reading" element={
+          <PrivateRoute><ReadingList /></PrivateRoute>
+        } />
+        <Route path="reading/:id" element={
+          <PrivateRoute><ReadingArticle /></PrivateRoute>
         } />
         <Route path="profile" element={
           <PrivateRoute><Profile /></PrivateRoute>
