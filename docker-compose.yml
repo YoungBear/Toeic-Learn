@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.server
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./server:/app
+      - db-data:/app/prisma
+    environment:
+      - DATABASE_URL=file:/app/prisma/toeic.db
+      - JWT_SECRET=${JWT_SECRET:-secret-key}
+      - PORT=3001
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./client
+      dockerfile: Dockerfile.client
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  db-data:
