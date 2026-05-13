@@ -321,3 +321,78 @@ body {
   color: white;
   border-color: #3498db;
 }
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.user-info h2 {
+  margin-bottom: 0.5rem;
+}
+
+.user-info p {
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: #3498db;
+  color: white;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.stats-grid {
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.stat-label {
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+.wrong-questions h2 {
+  margin-bottom: 1rem;
+}
+
+.wrong-card {
+  position: relative;
+}
+
+.wrong-type {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+  text-transform: capitalize;
+}
+
+.wrong-answer {
+  color: #e74c3c;
+}
+
+.wrong-date {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
