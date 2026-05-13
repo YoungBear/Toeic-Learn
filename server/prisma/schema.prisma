@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  role      String   @default("user") // user or admin
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  progress       UserProgress[]
+  wrongQuestions UserWrongQuestion[]
+}
+
+model VocabularyCategory {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+
+  vocabularies Vocabulary[]
+}
+
+model Vocabulary {
+  id         Int      @id @default(autoincrement())
+  word       String
+  phonetic   String?
+  meaning    String
+  example    String?
+  categoryId Int
+  createdAt  DateTime @default(now())
+
+  category  VocabularyCategory @relation(fields: [categoryId], references: [id])
+  progress  UserProgress[]
+}
+
+model ListeningQuestion {
+  id           Int      @id @default(autoincrement())
+  title        String
+  audioUrl     String
+  transcript   String?
+  options      String   // JSON array
+  correctAnswer String
+  createdAt    DateTime @default(now())
+}
+
+model ReadingPassage {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  questions String   // JSON array with question objects
+  createdAt DateTime @default(now())
+}
+
+model UserProgress {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  vocabularyId Int
+  masteryLevel Int      @default(0) // 0-5
+  lastReviewedAt DateTime?
+
+  user       User       @relation(fields: [userId], references: [id])
+  vocabulary Vocabulary @relation(fields: [vocabularyId], references: [id])
+
+  @@unique([userId, vocabularyId])
+}
+
+model UserWrongQuestion {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  questionType String  // vocabulary, listening, reading
+  questionId  Int
+  wrongAnswer String
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
