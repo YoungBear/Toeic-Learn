@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init *)",
+      "Bash(npm install *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(npx prisma *)",
+      "Bash(git commit *)",
+      "Bash(timeout 10 npm run dev)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3001/api/auth/register)",
+      "Bash(pkill -f \"node --watch src/index.js\")",
+      "Bash(pkill -f \"node.*index.js\")",
+      "Bash(nohup npm run dev)",
+      "Read(//tmp/**)",
+      "Bash(curl *)",
+      "Bash(npm start *)",
+      "Bash(node src/index.js)"
+    ]
+  }
+}
