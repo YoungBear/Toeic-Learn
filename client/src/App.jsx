@@ -10,6 +10,7 @@ import ListeningList from './pages/ListeningList'
 import ReadingList from './pages/ReadingList'
 import ReadingArticle from './pages/ReadingArticle'
 import Profile from './pages/Profile'
+import AdminDashboard from './pages/AdminDashboard'
 import PrivateRoute from './components/PrivateRoute'
 
 function App() {
@@ -42,6 +43,9 @@ function App() {
         } />
         <Route path="profile" element={
           <PrivateRoute><Profile /></PrivateRoute>
+        } />
+        <Route path="admin" element={
+          <PrivateRoute><AdminDashboard /></PrivateRoute>
         } />
         <Route path="*" element={<Navigate to="/" />} />
       </Route>
